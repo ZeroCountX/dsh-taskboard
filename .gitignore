@@ -1,0 +1,7 @@
+# Notes and scratch space from development — never published.
+_probe/
+*.tmp
+*.out.txt
+e2e*.txt
+node_modules/
+.dsh-taskboard/.publish-token

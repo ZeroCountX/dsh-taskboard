@@ -1,0 +1,60 @@
+{
+  "name": "@local/dsh-taskboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "icon": "./icon.svg",
+  "description": "Sidebar task board for a DSH session: the model files tasks, you confirm and order them, each card carries its own how-to.",
+  "license": "MIT",
+  "author": "ZeroCountX",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ZeroCountX/dsh-taskboard.git"
+  },
+  "homepage": "https://github.com/ZeroCountX/dsh-taskboard#readme",
+  "bugs": {
+    "url": "https://github.com/ZeroCountX/dsh-taskboard/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "task-board",
+    "sidebar"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node tests/run.mjs",
+    "test:verbose": "node tests/run.mjs --verbose"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "docs"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
